@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VetWeb/VetWeb.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VetWeb.Tests/VetWeb.Tests.csproj" />
+  </Folder>
+</Solution>

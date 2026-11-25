@@ -1,0 +1,35 @@
+:root {
+  --vet-teal: #0f766e;
+  --vet-teal-dark: #115e59;
+  --vet-accent: #14b8a6;
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.bg-teal {
+  background-color: var(--vet-teal);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--vet-teal-dark), var(--vet-accent));
+}
+
+.feature-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #14b8a6;
+}

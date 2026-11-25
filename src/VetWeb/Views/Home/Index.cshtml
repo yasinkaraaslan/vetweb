@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="p-4 p-md-5 mb-4 rounded-4 hero-banner text-white shadow-sm">
+    <div class="col-lg-8">
+        <span class="badge bg-white text-dark mb-3">Veteriner Kliniği Randevu &amp; Hasta Takip</span>
+        <h1 class="display-5 fw-bold">Minik Dostlarınız İçin Akıllı Klinik Yönetimi</h1>
+        <p class="lead mt-3 mb-4 opacity-90">
+            VetWeb ile veteriner hekimlerin müsaitlik takvimlerini görüntüleyin, süre ve çakışma kontrollü randevu alın,
+            evcil hayvanlarınızın aşı ve muayene geçmişini tek yerden takip edin.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Home" asp-action="Index">Hizmetleri Keşfet</a>
+            <a class="btn btn-outline-light btn-lg px-4" asp-controller="Home" asp-action="Privacy">Sistem Hakkında</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body p-4">
+                <h2 class="h5 fw-bold mb-2">Randevu ve Çakışma Kontrolü</h2>
+                <p class="text-muted mb-0">
+                    Klinik çalışma saatleri, hekim müsaitlikleri ve hizmet süreleri dikkate alınarak çakışmasız randevu planlaması.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body p-4">
+                <h2 class="h5 fw-bold mb-2">Aşı ve Muayene Takibi</h2>
+                <p class="text-muted mb-0">
+                    Evcil hayvanların geçmiş aşı kayıtları, yaklaşan doz tarihleri ve hekim muayene notlarına güvenli erişim.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body p-4">
+                <h2 class="h5 fw-bold mb-2">REST API &amp; MCP Entegrasyonu</h2>
+                <p class="text-muted mb-0">
+                    Ortak servis katmanı üzerinden DTO tabanlı REST API ve yetkilendirilmiş yapay zekâ asistanı (MCP) desteği.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
