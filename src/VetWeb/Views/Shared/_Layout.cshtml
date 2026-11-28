@@ -29,9 +29,28 @@
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
                         </li>
                     </ul>
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge bg-light text-dark">ASP.NET Core 10 MVC</span>
-                    </div>
+                    <ul class="navbar-nav align-items-lg-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text text-white small">@User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-light btn-sm">Çıkış Yap</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-light btn-sm fw-semibold" asp-controller="Account" asp-action="Register">Üye Ol</a>
+                            </li>
+                        }
+                    </ul>
                 </div>
             </div>
         </nav>

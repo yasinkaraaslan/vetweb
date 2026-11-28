@@ -1,6 +1,6 @@
 # VetWeb — Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-> **Öğrenci Numarası:** `[Öğrenci Numaranız]`  
+> **Öğrenci Numarası:** `b251210355`  
 > **Adı Soyadı:** `Yasin Karaaslan`  
 > **Ders Grubu:** `[Ders Grubunuz]`  
 > **GitHub Bağlantısı:** `https://github.com/ykaraaslan/vetweb` *(güncelleyin)*

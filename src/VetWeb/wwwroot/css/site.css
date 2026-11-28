@@ -18,6 +18,18 @@ html {
   background-color: var(--vet-teal);
 }
 
+.btn-teal {
+  background-color: var(--vet-teal);
+  border-color: var(--vet-teal);
+  color: #fff;
+}
+
+.btn-teal:hover {
+  background-color: var(--vet-teal-dark);
+  border-color: var(--vet-teal-dark);
+  color: #fff;
+}
+
 .hero-banner {
   background: linear-gradient(135deg, var(--vet-teal-dark), var(--vet-accent));
 }
