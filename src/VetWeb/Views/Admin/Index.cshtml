@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Yönetim Paneli</h1>
+        <p class="text-muted mb-0">Klinik, hizmet ve sistem verilerini buradan yönetebilirsiniz.</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Klinikler</div>
+                <div class="fs-3 fw-bold">@ViewBag.ClinicCount</div>
+                <a asp-controller="Clinics" asp-action="Index" class="small text-decoration-none">Klinikleri Yönet →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Hizmetler</div>
+                <div class="fs-3 fw-bold">@ViewBag.ServiceCount</div>
+                <a asp-controller="Services" asp-action="Index" class="small text-decoration-none">Hizmetleri Yönet →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Veteriner Hekimler</div>
+                <div class="fs-3 fw-bold">@ViewBag.VeterinarianCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small">Evcil Hayvan / Randevu</div>
+                <div class="fs-3 fw-bold">@ViewBag.PetCount / @ViewBag.AppointmentCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a asp-controller="Clinics" asp-action="Create" class="btn btn-teal">+ Yeni Klinik Ekle</a>
+    <a asp-controller="Services" asp-action="Create" class="btn btn-outline-secondary">+ Yeni Hizmet Ekle</a>
+</div>

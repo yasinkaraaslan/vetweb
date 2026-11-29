@@ -1,0 +1,73 @@
+@model VetWeb.DTOs.ClinicFormDto
+@{
+    var dayOptions = new (WorkingDaysMask Mask, string Label)[]
+    {
+        (WorkingDaysMask.Monday, "Pazartesi"),
+        (WorkingDaysMask.Tuesday, "Salı"),
+        (WorkingDaysMask.Wednesday, "Çarşamba"),
+        (WorkingDaysMask.Thursday, "Perşembe"),
+        (WorkingDaysMask.Friday, "Cuma"),
+        (WorkingDaysMask.Saturday, "Cumartesi"),
+        (WorkingDaysMask.Sunday, "Pazar")
+    };
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Address" class="form-label"></label>
+    <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Address" class="text-danger small"></span>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="OpeningTime" class="form-label"></label>
+        <input asp-for="OpeningTime" type="time" class="form-control" />
+        <span asp-validation-for="OpeningTime" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ClosingTime" class="form-label"></label>
+        <input asp-for="ClosingTime" type="time" class="form-control" />
+        <span asp-validation-for="ClosingTime" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label d-block">Çalışma Günleri</label>
+    <div class="d-flex flex-wrap gap-3">
+        @foreach (var day in dayOptions)
+        {
+            var isChecked = Model.WorkingDays.HasFlag(day.Mask);
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="selectedDays" value="@day.Mask"
+                       id="day_@day.Mask" @(isChecked ? "checked" : null) />
+                <label class="form-check-label" for="day_@day.Mask">@day.Label</label>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="form-check mb-4">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>
