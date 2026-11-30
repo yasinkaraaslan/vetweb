@@ -1,0 +1,87 @@
+@model VetWeb.DTOs.VeterinarianDto
+@{
+    ViewData["Title"] = "Çalışma Takvimim";
+    var dayLabels = new Dictionary<DayOfWeek, string>
+    {
+        [DayOfWeek.Monday] = "Pazartesi",
+        [DayOfWeek.Tuesday] = "Salı",
+        [DayOfWeek.Wednesday] = "Çarşamba",
+        [DayOfWeek.Thursday] = "Perşembe",
+        [DayOfWeek.Friday] = "Cuma",
+        [DayOfWeek.Saturday] = "Cumartesi",
+        [DayOfWeek.Sunday] = "Pazar"
+    };
+}
+
+<h1 class="h3 fw-bold mb-1">Çalışma Takvimim</h1>
+<p class="text-muted mb-4">@Model.FullName · @Model.ClinicName · @Model.LicenseNumber</p>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6 fw-bold mb-2">Uzmanlık Alanlarım</h2>
+                <div class="mb-3">
+                    @if (Model.SpecialtyNames.Count == 0)
+                    {
+                        <span class="text-muted small">Tanımlanmamış</span>
+                    }
+                    else
+                    {
+                        foreach (var spec in Model.SpecialtyNames)
+                        {
+                            <span class="badge text-bg-light border me-1">@spec</span>
+                        }
+                    }
+                </div>
+
+                <h2 class="h6 fw-bold mb-2">Verdiğim Hizmetler</h2>
+                <ul class="small text-muted mb-0 ps-3">
+                    @foreach (var svc in Model.ServiceNames)
+                    {
+                        <li>@svc</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Gün</th>
+                            <th>Saat Aralığı</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Availabilities.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">Henüz çalışma saati tanımlanmamış.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var slot in Model.Availabilities)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@dayLabels[slot.DayOfWeek]</td>
+                                    <td>@slot.StartTime.ToString("HH:mm") - @slot.EndTime.ToString("HH:mm")</td>
+                                    <td>
+                                        <span class="badge @(slot.IsAvailable ? "text-bg-success" : "text-bg-secondary")">
+                                            @(slot.IsAvailable ? "Müsait" : "Kapalı")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
