@@ -1,0 +1,27 @@
+@model VetWeb.DTOs.PetFormDto
+@{
+    ViewData["Title"] = "Evcil Hayvan Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 fw-bold mb-3">Evcil Hayvan Bilgilerini Düzenle</h1>
+
+                <form asp-action="Edit" asp-route-id="@ViewBag.PetId" method="post" enctype="multipart/form-data">
+                    <partial name="_PetFormFields" model="Model" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-teal">Güncelle</button>
+                        <a asp-action="Details" asp-route-id="@ViewBag.PetId" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

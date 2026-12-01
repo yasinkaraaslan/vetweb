@@ -34,6 +34,7 @@ builder.Services.AddScoped<IClinicService, ClinicService>();
 builder.Services.AddScoped<IServiceCatalogService, ServiceCatalogService>();
 builder.Services.AddScoped<ISpecialtyService, SpecialtyService>();
 builder.Services.AddScoped<IVeterinarianService, VetService>();
+builder.Services.AddScoped<IPetService, PetService>();
 
 builder.Services.AddControllersWithViews();
 

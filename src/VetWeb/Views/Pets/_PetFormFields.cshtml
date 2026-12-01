@@ -1,0 +1,52 @@
+@model VetWeb.DTOs.PetFormDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Species" class="form-label"></label>
+        <input asp-for="Species" class="form-control" placeholder="Örn: Kedi, Köpek, Kuş" />
+        <span asp-validation-for="Species" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label asp-for="Breed" class="form-label"></label>
+        <input asp-for="Breed" class="form-control" />
+        <span asp-validation-for="Breed" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="BirthDate" class="form-label"></label>
+        <input asp-for="BirthDate" type="date" class="form-control" />
+        <span asp-validation-for="BirthDate" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="WeightKg" class="form-label"></label>
+        <input asp-for="WeightKg" type="number" step="0.01" min="0.01" max="500" class="form-control" />
+        <span asp-validation-for="WeightKg" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="photo" class="form-label">Fotoğraf (isteğe bağlı, max 2 MB)</label>
+    <input type="file" name="photo" id="photo" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    @if (!string.IsNullOrEmpty(Model.ExistingPhotoPath))
+    {
+        <div class="mt-2">
+            <img src="@Model.ExistingPhotoPath" alt="Mevcut fotoğraf" class="rounded" style="height: 80px;" />
+            <input type="hidden" asp-for="ExistingPhotoPath" />
+        </div>
+    }
+</div>
+
+<div class="mb-4">
+    <label asp-for="Notes" class="form-label"></label>
+    <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Notes" class="text-danger small"></span>
+</div>
