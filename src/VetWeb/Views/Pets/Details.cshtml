@@ -1,7 +1,11 @@
 @model VetWeb.DTOs.PetDto
+@using VetWeb.DTOs
 @{
     ViewData["Title"] = Model.Name;
     var canEdit = ViewBag.CanEdit as bool? ?? false;
+    var canManageMedical = ViewBag.CanManageMedical as bool? ?? false;
+    var vaccinations = ViewBag.Vaccinations as List<VaccinationDto> ?? new();
+    var examNotes = ViewBag.ExaminationNotes as List<ExaminationNoteDto> ?? new();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -15,7 +19,7 @@
     </div>
 </div>
 
-<div class="card border-0 shadow-sm">
+<div class="card border-0 shadow-sm mb-4">
     <div class="row g-0">
         @if (!string.IsNullOrEmpty(Model.PhotoPath))
         {
@@ -44,6 +48,88 @@
                     <dt class="col-sm-4 text-muted">Notlar</dt>
                     <dd class="col-sm-8 mb-0">@(Model.Notes ?? "-")</dd>
                 </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h2 class="h6 fw-bold mb-0">Aşı Geçmişi</h2>
+                @if (canManageMedical)
+                {
+                    <a asp-controller="Vaccinations" asp-action="Create" asp-route-petId="@Model.Id" class="btn btn-teal btn-sm">+ Aşı Ekle</a>
+                }
+            </div>
+            <div class="card-body p-0">
+                @if (vaccinations.Count == 0)
+                {
+                    <div class="p-4 text-muted text-center small">Henüz aşı kaydı yok.</div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var vac in vaccinations)
+                        {
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <strong>@vac.VaccineName</strong>
+                                    <span class="small text-muted">@vac.AdministeredDate.ToString("dd.MM.yyyy")</span>
+                                </div>
+                                @if (vac.NextDueDate.HasValue)
+                                {
+                                    <div class="small text-muted">
+                                        Sonraki doz: @vac.NextDueDate.Value.ToString("dd.MM.yyyy")
+                                        @if (vac.IsUpcoming)
+                                        {
+                                            <span class="badge text-bg-info ms-1">Yaklaşan</span>
+                                        }
+                                    </div>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h2 class="h6 fw-bold mb-0">Muayene Notları</h2>
+            </div>
+            <div class="card-body p-0">
+                @if (examNotes.Count == 0)
+                {
+                    <div class="p-4 text-muted text-center small">Henüz muayene notu bulunmuyor.</div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var note in examNotes)
+                        {
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <strong>@note.ServiceName</strong>
+                                    <span class="small text-muted">@note.AppointmentStartTime.ToString("dd.MM.yyyy HH:mm")</span>
+                                </div>
+                                <div class="small mt-1"><strong>Teşhis:</strong> @note.Diagnosis</div>
+                                @if (!string.IsNullOrWhiteSpace(note.Treatment))
+                                {
+                                    <div class="small text-muted"><strong>Tedavi:</strong> @note.Treatment</div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(note.Prescription))
+                                {
+                                    <div class="small text-muted"><strong>Reçete:</strong> @note.Prescription</div>
+                                }
+                                <div class="small text-muted mt-1">Hekim: @note.VeterinarianName</div>
+                            </li>
+                        }
+                    </ul>
+                }
             </div>
         </div>
     </div>

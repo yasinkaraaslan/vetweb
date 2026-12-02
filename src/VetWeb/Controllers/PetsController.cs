@@ -17,11 +17,19 @@ public class PetsController : Controller
     private const long MaxPhotoBytes = 2 * 1024 * 1024;
 
     private readonly IPetService _petService;
+    private readonly IVaccinationService _vaccinationService;
+    private readonly IExaminationNoteService _examNoteService;
     private readonly IWebHostEnvironment _env;
 
-    public PetsController(IPetService petService, IWebHostEnvironment env)
+    public PetsController(
+        IPetService petService,
+        IVaccinationService vaccinationService,
+        IExaminationNoteService examNoteService,
+        IWebHostEnvironment env)
     {
         _petService = petService;
+        _vaccinationService = vaccinationService;
+        _examNoteService = examNoteService;
         _env = env;
     }
 
@@ -37,7 +45,10 @@ public class PetsController : Controller
 
     public async Task<IActionResult> Details(int id)
     {
-        var (pet, forbidden) = await _petService.GetByIdAsync(id, GetCurrentUserId(), IsAdminOrVet());
+        var userId = GetCurrentUserId();
+        var canViewAll = IsAdminOrVet();
+
+        var (pet, forbidden) = await _petService.GetByIdAsync(id, userId, canViewAll);
         if (forbidden)
         {
             return Forbid();
@@ -48,7 +59,13 @@ public class PetsController : Controller
             return NotFound();
         }
 
-        ViewBag.CanEdit = User.IsInRole(RoleNames.Admin) || pet.OwnerId == GetCurrentUserId();
+        var (vaccinations, _, _) = await _vaccinationService.GetAllAsync(id, userId, canViewAll);
+        var (examNotes, _, _) = await _examNoteService.GetByPetIdAsync(id, userId, canViewAll);
+
+        ViewBag.CanEdit = User.IsInRole(RoleNames.Admin) || pet.OwnerId == userId;
+        ViewBag.CanManageMedical = canViewAll;
+        ViewBag.Vaccinations = vaccinations;
+        ViewBag.ExaminationNotes = examNotes;
         return View(pet);
     }
 

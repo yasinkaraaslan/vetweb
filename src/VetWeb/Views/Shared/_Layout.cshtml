@@ -61,6 +61,12 @@
                                 <a class="nav-link" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
                             </li>
                         }
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Vaccinations" asp-action="Index">Aşı Takibi</a>
+                            </li>
+                        }
                     </ul>
                     <ul class="navbar-nav align-items-lg-center gap-2">
                         @if (User.Identity?.IsAuthenticated == true)
