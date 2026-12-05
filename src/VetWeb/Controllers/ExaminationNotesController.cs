@@ -77,7 +77,7 @@ public class ExaminationNotesController : Controller
         }
 
         TempData["Success"] = "Muayene notu kaydedildi.";
-        return RedirectToAction("Index", "Pets");
+        return RedirectToAction("Details", "Appointments", new { id = appointmentId });
     }
 
     private string GetCurrentUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;

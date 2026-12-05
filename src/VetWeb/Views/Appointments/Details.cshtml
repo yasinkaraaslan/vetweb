@@ -1,0 +1,92 @@
+@model VetWeb.DTOs.AppointmentDto
+@using VetWeb.DTOs
+@{
+    ViewData["Title"] = $"Randevu #{Model.Id}";
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+    var isVet = User.IsInRole(RoleNames.Veteriner);
+    var examNote = ViewBag.ExaminationNote as ExaminationNoteDto;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Randevu #@Model.Id</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">← Randevu Listesi</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">Randevu Detayları</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Evcil Hayvan</dt>
+                    <dd class="col-sm-8">
+                        <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="text-decoration-none fw-semibold">@Model.PetName</a>
+                        <span class="text-muted small">(@Model.OwnerName)</span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Klinik</dt>
+                    <dd class="col-sm-8">@Model.ClinicName</dd>
+
+                    <dt class="col-sm-4 text-muted">Hizmet</dt>
+                    <dd class="col-sm-8">@Model.ServiceName (@Model.DurationMinutes dk · @Model.Price.ToString("N2") TL)</dd>
+
+                    <dt class="col-sm-4 text-muted">Veteriner Hekim</dt>
+                    <dd class="col-sm-8">@Model.VeterinarianName</dd>
+
+                    <dt class="col-sm-4 text-muted">Tarih / Saat</dt>
+                    <dd class="col-sm-8">@Model.StartTime.ToString("dd.MM.yyyy HH:mm") - @Model.EndTime.ToString("HH:mm")</dd>
+
+                    <dt class="col-sm-4 text-muted">Durum</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.Status</dd>
+
+                    <dt class="col-sm-4 text-muted">Üye Notu</dt>
+                    <dd class="col-sm-8">@(Model.OwnerNotes ?? "-")</dd>
+
+                    <dt class="col-sm-4 text-muted">Karar Notu</dt>
+                    <dd class="col-sm-8 mb-0">@(Model.DecisionNotes ?? "-")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Muayene Notu</span>
+                @if ((isAdmin || isVet) && Model.Status == AppointmentStatus.Completed)
+                {
+                    <a asp-controller="ExaminationNotes" asp-action="Upsert" asp-route-appointmentId="@Model.Id"
+                       class="btn btn-teal btn-sm">
+                        @(examNote is null ? "+ Not Ekle" : "Düzenle")
+                    </a>
+                }
+            </div>
+            <div class="card-body">
+                @if (examNote is null)
+                {
+                    <p class="text-muted small mb-0">
+                        @(Model.Status == AppointmentStatus.Completed
+                            ? "Bu randevu için henüz muayene notu girilmemiş."
+                            : "Muayene notu, randevu tamamlandıktan sonra hekim tarafından girilebilir.")
+                    </p>
+                }
+                else
+                {
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Teşhis</dt>
+                        <dd class="col-sm-8">@examNote.Diagnosis</dd>
+
+                        <dt class="col-sm-4 text-muted">Tedavi</dt>
+                        <dd class="col-sm-8">@(examNote.Treatment ?? "-")</dd>
+
+                        <dt class="col-sm-4 text-muted">Reçete</dt>
+                        <dd class="col-sm-8">@(examNote.Prescription ?? "-")</dd>
+
+                        <dt class="col-sm-4 text-muted">Ek Notlar</dt>
+                        <dd class="col-sm-8 mb-0">@(examNote.Notes ?? "-")</dd>
+                    </dl>
+                }
+            </div>
+        </div>
+    </div>
+</div>
