@@ -1,0 +1,138 @@
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Hizmet Bazlı Randevu ve Ciro Raporu</h1>
+        <p class="text-muted small mb-0">Veriler <code>GET /api/reports/revenue-by-service</code> REST API ucundan yüklenir.</p>
+    </div>
+    <form id="reportFilterForm" class="d-flex flex-wrap align-items-end gap-2">
+        <div>
+            <label for="fromDate" class="form-label small mb-1">Başlangıç</label>
+            <input type="date" id="fromDate" class="form-control form-control-sm" />
+        </div>
+        <div>
+            <label for="toDate" class="form-label small mb-1">Bitiş</label>
+            <input type="date" id="toDate" class="form-control form-control-sm" />
+        </div>
+        <button type="submit" class="btn btn-teal btn-sm">Filtrele</button>
+        <button type="button" id="resetBtn" class="btn btn-outline-secondary btn-sm">Sıfırla</button>
+    </form>
+</div>
+
+<div id="reportError" class="alert alert-danger d-none" role="alert"></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Toplam Randevu (Aktif/Tamamlanan)</div>
+                <div class="fs-3 fw-bold" id="kpiTotalAppointments">-</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Tamamlanan Randevu</div>
+                <div class="fs-3 fw-bold" id="kpiTotalCompleted">-</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Toplam Ciro (Onaylı + Tamamlanan)</div>
+                <div class="fs-3 fw-bold text-success" id="kpiTotalRevenue">-</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Klinik</th>
+                    <th class="text-end">Randevu Sayısı</th>
+                    <th class="text-end">Tamamlanan</th>
+                    <th class="text-end">Toplam Ciro (TL)</th>
+                </tr>
+            </thead>
+            <tbody id="reportTableBody">
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Yükleniyor...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const form = document.getElementById('reportFilterForm');
+            const fromInput = document.getElementById('fromDate');
+            const toInput = document.getElementById('toDate');
+            const resetBtn = document.getElementById('resetBtn');
+            const errorBox = document.getElementById('reportError');
+            const tbody = document.getElementById('reportTableBody');
+
+            function formatMoney(value) {
+                return Number(value || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+            }
+
+            async function loadReport() {
+                errorBox.classList.add('d-none');
+                const params = new URLSearchParams();
+                if (fromInput.value) params.set('from', fromInput.value);
+                if (toInput.value) params.set('to', toInput.value);
+
+                const url = '/api/reports/revenue-by-service' + (params.toString() ? '?' + params.toString() : '');
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    errorBox.textContent = data.error || 'Rapor yüklenemedi.';
+                    errorBox.classList.remove('d-none');
+                    return;
+                }
+
+                document.getElementById('kpiTotalAppointments').textContent = data.totalAppointments;
+                document.getElementById('kpiTotalCompleted').textContent = data.totalCompleted;
+                document.getElementById('kpiTotalRevenue').textContent = formatMoney(data.totalRevenue);
+
+                if (!data.byService || data.byService.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Seçilen aralıkta randevu kaydı bulunmuyor.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.byService.map(row => `
+                    <tr>
+                        <td class="fw-semibold">${row.serviceName}</td>
+                        <td>${row.clinicName}</td>
+                        <td class="text-end">${row.appointmentCount}</td>
+                        <td class="text-end">${row.completedCount}</td>
+                        <td class="text-end fw-semibold">${formatMoney(row.totalRevenue)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                loadReport();
+            });
+
+            resetBtn.addEventListener('click', function () {
+                fromInput.value = '';
+                toInput.value = '';
+                loadReport();
+            });
+
+            loadReport();
+        })();
+    </script>
+}
