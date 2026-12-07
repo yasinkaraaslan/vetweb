@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetWeb.Data;
+using VetWeb.Mcp;
 using VetWeb.Models;
 using VetWeb.Services;
 
@@ -61,6 +63,24 @@ builder.Services.AddScoped<IVaccinationService, VaccinationService>();
 builder.Services.AddScoped<IExaminationNoteService, ExaminationNoteService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<IMcpTokenService, McpTokenService>();
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpTokenAuthenticationHandler>(
+        McpTokenAuthenticationHandler.SchemeName,
+        _ => { });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(McpTokenAuthenticationHandler.PolicyName, policy =>
+    {
+        policy.AddAuthenticationSchemes(McpTokenAuthenticationHandler.SchemeName);
+        policy.RequireAuthenticatedUser();
+    });
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<VetWebMcpTools>();
 
 builder.Services.AddControllersWithViews();
 
@@ -81,6 +101,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapMcp("/mcp")
+    .RequireAuthorization(McpTokenAuthenticationHandler.PolicyName);
 
 app.MapControllerRoute(
     name: "default",

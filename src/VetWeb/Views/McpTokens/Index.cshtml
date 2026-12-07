@@ -1,0 +1,96 @@
+@model List<VetWeb.Services.McpTokenDto>
+@{
+    ViewData["Title"] = "MCP Erişim Anahtarlarım";
+    var endpointUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-1">MCP Erişim Anahtarlarım</h1>
+        <p class="text-muted small mb-0">
+            Yapay zekâ asistanınızı (Claude Desktop, VS Code veya MCP Inspector) <code>@endpointUrl</code> adresine kendi hesabınızla bağlayabilirsiniz.
+        </p>
+    </div>
+</div>
+
+@if (TempData["NewMcpToken"] is string newToken)
+{
+    <div class="alert alert-warning border-warning shadow-sm" role="alert">
+        <div class="fw-bold mb-1">Yeni MCP Anahtarınız (yalnızca bir kez gösterilir):</div>
+        <code class="d-block p-2 bg-white border rounded user-select-all">@newToken</code>
+        <div class="small text-muted mt-2">
+            MCP istemcisinde <code>Authorization: Bearer @newToken</code> başlığını kullanın.
+        </div>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Yeni Anahtar Oluştur</h2>
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label for="tokenName" class="form-label">Anahtar Adı</label>
+                        <input type="text" name="name" id="tokenName" class="form-control" maxlength="80"
+                               placeholder="Örn: MCP Inspector, VS Code" required />
+                    </div>
+                    <button type="submit" class="btn btn-teal w-100">Anahtar Oluştur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ad</th>
+                            <th>Ön Ek</th>
+                            <th>Oluşturulma</th>
+                            <th>Son Kullanım</th>
+                            <th>Durum</th>
+                            <th class="text-end">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">Henüz MCP anahtarı oluşturmadınız.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var token in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@token.Name</td>
+                                    <td><code>@token.TokenPrefix</code></td>
+                                    <td class="small">@token.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td class="small text-muted">@(token.LastUsedAt?.ToLocalTime().ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                                    <td>
+                                        <span class="badge @(token.IsRevoked ? "text-bg-secondary" : "text-bg-success")">
+                                            @(token.IsRevoked ? "İptal Edildi" : "Aktif")
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        @if (!token.IsRevoked)
+                                        {
+                                            <form asp-action="Revoke" asp-route-id="@token.Id" method="post" class="d-inline"
+                                                  onsubmit="return confirm('Bu MCP anahtarını iptal etmek istediğinize emin misiniz?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
