@@ -227,4 +227,5 @@ Uygulama, `ModelContextProtocol.AspNetCore` paketiyle **`/mcp`** adresinde Strea
 ### Kişisel MCP Erişim Anahtarları (`/McpTokens`)
 ![MCP Erişim Anahtarları](docs/screenshots/05-mcp-tokens.png)
 
-*(MCP istemcisinden — örn. Antigravity, VS Code, Claude Desktop veya MCP Inspector — yapılan araç çağrısı ekran görüntüsü eklenecektir.)*
+### MCP İstemcisinden Araç Çağrısı (`asi_takvimi`)
+![MCP İstemci Araç Çağrısı](docs/screenshots/06-mcp-client.png)
