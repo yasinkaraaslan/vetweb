@@ -2,7 +2,7 @@
 
 > **Proje Başlığı:** VetWeb — Veteriner Kliniği Randevu ve Hasta Takip Sistemi  
 > **Öğrenci Numarası / Adı Soyadı:** `b251210355` — `Yasin Karaaslan`  
-> **Ders Grubu:** `[Ders Grubunuzu Yazınız]`  
+> **Ders Grubu:** `1B`  
 > **GitHub Bağlantısı:** https://github.com/yasinkaraaslan/vetweb
 
 ---
@@ -212,10 +212,19 @@ Uygulama, `ModelContextProtocol.AspNetCore` paketiyle **`/mcp`** adresinde Strea
 
 ## 6. Ekran Görüntüleri
 
-*(Teslim öncesinde uygulamayı çalıştırıp aşağıdaki ekran görüntülerini `docs/screenshots/` klasörüne ekleyebilirsiniz:)*
+### Ana Sayfa ve Hizmet Listesi
+![Ana Sayfa](docs/screenshots/01-home.png)
 
-- Ana Sayfa ve Hizmet Listesi
-- Randevu Alma Ekranı (AJAX Dinamik Saat Seçimi)
-- Veteriner Onay ve Muayene Notu Ekranı
-- Admin Ciro ve Randevu Raporu (REST API)
-- MCP Inspector Araç Çağrısı (`asi_takvimi` / `randevu_olustur`)
+### Randevu Alma Ekranı (AJAX Dinamik Saat Seçimi)
+![Randevu Alma](docs/screenshots/02-appointment-booking.png)
+
+### Tamamlanan Randevu ve Veteriner Muayene Notu
+![Muayene Notu](docs/screenshots/03-vet-exam-note.png)
+
+### Admin Ciro ve Randevu Raporu (REST API)
+![Admin Raporlar](docs/screenshots/04-admin-reports.png)
+
+### Kişisel MCP Erişim Anahtarları (`/McpTokens`)
+![MCP Erişim Anahtarları](docs/screenshots/05-mcp-tokens.png)
+
+*(MCP istemcisinden — örn. Antigravity, VS Code, Claude Desktop veya MCP Inspector — yapılan araç çağrısı ekran görüntüsü eklenecektir.)*
