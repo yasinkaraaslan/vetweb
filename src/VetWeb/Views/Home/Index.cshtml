@@ -1,5 +1,8 @@
-﻿@{
+﻿@using VetWeb.DTOs
+@{
     ViewData["Title"] = "Ana Sayfa";
+    var services = ViewBag.Services as List<ServiceItemDto> ?? new();
+    var vets = ViewBag.Veterinarians as List<VeterinarianDto> ?? new();
 }
 
 <section class="p-4 p-md-5 mb-4 rounded-4 hero-banner text-white shadow-sm">
@@ -11,13 +14,31 @@
             evcil hayvanlarınızın aşı ve muayene geçmişini tek yerden takip edin.
         </p>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Home" asp-action="Index">Hizmetleri Keşfet</a>
-            <a class="btn btn-outline-light btn-lg px-4" asp-controller="Home" asp-action="Privacy">Sistem Hakkında</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Account" asp-action="Register">Hemen Üye Ol</a>
+                <a class="btn btn-outline-light btn-lg px-4" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+            }
+            else if (User.IsInRole(RoleNames.Admin))
+            {
+                <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a>
+                <a class="btn btn-outline-light btn-lg px-4" asp-controller="Reports" asp-action="Index">Ciro Raporu</a>
+            }
+            else if (User.IsInRole(RoleNames.Veteriner))
+            {
+                <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Appointments" asp-action="Index">Randevularım</a>
+                <a class="btn btn-outline-light btn-lg px-4" asp-controller="Veterinarians" asp-action="MySchedule">Çalışma Takvimim</a>
+            }
+            else
+            {
+                <a class="btn btn-light btn-lg fw-semibold px-4" asp-controller="Appointments" asp-action="Create">Randevu Al</a>
+                <a class="btn btn-outline-light btn-lg px-4" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
+            }
         </div>
     </div>
 </section>
 
-<div class="row g-4">
+<div class="row g-4 mb-4">
     <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm feature-card">
             <div class="card-body p-4">
@@ -49,3 +70,45 @@
         </div>
     </div>
 </div>
+
+@if (services.Count > 0 || vets.Count > 0)
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">Sunulan Hizmetler</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var svc in services.Take(6))
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">@svc.Name</div>
+                                <div class="small text-muted">@svc.ClinicName · @svc.DurationMinutes dk</div>
+                            </div>
+                            <span class="badge text-bg-light border fw-semibold">@svc.Price.ToString("N0") TL</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold">Veteriner Hekimlerimiz</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var vet in vets.Take(6))
+                    {
+                        <li class="list-group-item">
+                            <div class="fw-semibold">@vet.FullName</div>
+                            <div class="small text-muted mb-1">@vet.ClinicName</div>
+                            @foreach (var spec in vet.SpecialtyNames)
+                            {
+                                <span class="badge text-bg-light border me-1">@spec</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+}
